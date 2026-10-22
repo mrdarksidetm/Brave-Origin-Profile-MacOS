@@ -13,12 +13,12 @@ set -e
 
 # --- Terminal Styling ---
 if [ -t 1 ]; then
-    COLOR_RESET="\033[0m"
-    COLOR_GREEN="\033[1;32m"
-    COLOR_CYAN="\033[1;36m"
-    COLOR_YELLOW="\033[1;33m"
-    COLOR_RED="\033[1;31m"
-    COLOR_BOLD="\033[1m"
+    COLOR_RESET="$(printf '\033[0m')"
+    COLOR_GREEN="$(printf '\033[1;32m')"
+    COLOR_CYAN="$(printf '\033[1;36m')"
+    COLOR_YELLOW="$(printf '\033[1;33m')"
+    COLOR_RED="$(printf '\033[1;31m')"
+    COLOR_BOLD="$(printf '\033[1m')"
 else
     COLOR_RESET=""
     COLOR_GREEN=""
@@ -289,7 +289,7 @@ patch_local_state() {
 
     # Engine 1: Native macOS JXA via osascript
     if command -v osascript >/dev/null 2>&1; then
-        OSASCRIPT_OUT=$(osascript -l JavaScript 2>&1 <<JXA_EOF "$STATE_FILE"
+        OSASCRIPT_OUT=$(osascript -l JavaScript - "$STATE_FILE" 2>&1 <<'JXA_EOF'
 function run(argv) {
     ObjC.import('Foundation');
     var path = argv[0];
@@ -298,8 +298,8 @@ function run(argv) {
     var raw = "";
 
     if (fm.fileExistsAtPath(pathStr)) {
-        var err = $();
-        var nsData = $.NSString.stringWithContentsOfFileEncodingError(pathStr, $.NSUTF8StringEncoding, err);
+        var readErr = $();
+        var nsData = $.NSString.stringWithContentsOfFileEncodingError(pathStr, $.NSUTF8StringEncoding, readErr);
         if (nsData) {
             raw = ObjC.unwrap(nsData);
         }
@@ -325,19 +325,25 @@ function run(argv) {
     if (!data.skus || typeof data.skus !== 'object') {
         data.skus = {};
     }
-    data.skus.state = {
-        "67": JSON.stringify({
-            credentials: {
-                items: { "6": "7" }
-            }
-        })
-    };
+    if (!data.skus.state || typeof data.skus.state !== 'object') {
+        data.skus.state = {};
+    }
+    data.skus.state["67"] = JSON.stringify({
+        credentials: {
+            items: { "6": "7" }
+        }
+    });
 
     var updatedJson = JSON.stringify(data, null, 2);
     var outStr = $(updatedJson);
-    var writeSuccess = outStr.writeToFileAtomicallyEncodingError(pathStr, true, $.NSUTF8StringEncoding, null);
+    var writeErr = $();
+    var writeSuccess = outStr.writeToFileAtomicallyEncodingError(pathStr, true, $.NSUTF8StringEncoding, writeErr);
     if (!writeSuccess) {
-        throw new Error("Unable to write file atomically: " + path);
+        var errDesc = "Unknown error";
+        if (writeErr && writeErr.localizedDescription) {
+            errDesc = ObjC.unwrap(writeErr.localizedDescription);
+        }
+        throw new Error("Unable to write file atomically: " + path + " (" + errDesc + ")");
     }
     return "SUCCESS";
 }
@@ -371,12 +377,25 @@ if 'brave' not in d or not isinstance(d['brave'], dict):
 d['brave']['origin'] = {'purchase_validated': True}
 if 'skus' not in d or not isinstance(d['skus'], dict):
     d['skus'] = {}
-d['skus']['state'] = {'67': json.dumps({'credentials': {'items': {'6': '7'}}})}
+if 'state' not in d['skus'] or not isinstance(d['skus']['state'], dict):
+    d['skus']['state'] = {}
+d['skus']['state']['67'] = json.dumps({'credentials': {'items': {'6': '7'}}})
 with open(p, 'w', encoding='utf-8') as f:
     json.dump(d, f, indent=2)
 " "$STATE_FILE" 2>/dev/null; then
             log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET} (via Python3 engine)!"
             return 0
+        fi
+    fi
+
+    # Engine 3: Native plutil fallback (standard on all macOS versions)
+    if command -v plutil >/dev/null 2>&1; then
+        if [ ! -f "$STATE_FILE" ]; then
+            printf '{\n  "brave": {\n    "origin": {\n      "purchase_validated": true\n    }\n  },\n  "skus": {\n    "state": {\n      "67": "{\\\"credentials\\\":{\\\"items\\\":{\\\"6\\\":\\\"7\\\"}}}"\n    }\n  }\n}\n' > "$STATE_FILE"
+            if plutil -lint "$STATE_FILE" >/dev/null 2>&1; then
+                log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET} (via plutil engine)!"
+                return 0
+            fi
         fi
     fi
 
@@ -484,10 +503,21 @@ run_pipeline() {
         STATE_PATH="$BASE_SUPPORT/$ch/Local State"
         CH_DISPLAY="$(echo "$ch" | sed 's/-/ /g')"
 
-        # Apply to channels that are either installed or targeted
-        if [ $FOUND_COUNT -eq 0 ] && [ "$CHANNEL" = "All" ]; then
-            # If nothing installed and user chose not to install, patch default Release path
-            if [ "$ch" != "Brave-Origin" ]; then
+        APP_PATH_1="/Applications/$ch.app"
+        APP_PATH_2="/Applications/$(echo "$ch" | sed 's/-/ /g').app"
+        APP_PATH_3="$HOME/Applications/$(echo "$ch" | sed 's/-/ /g').app"
+
+        CHANNEL_EXISTS=0
+        if [ -f "$STATE_PATH" ] || [ -d "$APP_PATH_1" ] || [ -d "$APP_PATH_2" ] || [ -d "$APP_PATH_3" ]; then
+            CHANNEL_EXISTS=1
+        fi
+
+        # If scanning all channels, only process installed channels unless none exist at all
+        if [ "$CHANNEL" = "All" ]; then
+            if [ $FOUND_COUNT -gt 0 ] && [ $CHANNEL_EXISTS -eq 0 ]; then
+                continue
+            fi
+            if [ $FOUND_COUNT -eq 0 ] && [ "$ch" != "Brave-Origin" ]; then
                 continue
             fi
         fi

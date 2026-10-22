@@ -85,3 +85,43 @@
   - `README.md`
   - `Version.md`
 - **Status**: 100% (Completed & Synced)
+
+## [2026-10-21 00:30:00 IST] - Comprehensive Repository Directory & File System Index
+- **Action**: Fully indexed all repository directories (7) and files (12), mapping structural hierarchy and defining the functional responsibility of each component.
+- **Directory Structure & Purpose**:
+  - `.forgejo/`: Forgejo / Codeberg platform repository configuration.
+  - `.forgejo/workflows/`: Forgejo Actions workflows automating CI/CD on Codeberg mirror.
+  - `.github/`: GitHub platform repository configuration and community templates.
+  - `.github/workflows/`: GitHub Actions CI/CD workflows for builds, releases, and tests.
+  - `assests/`: Visual assets, iconography, vector drawables, images, and fonts.
+  - `assests/images/`: Asset directory storing images resources.
+  - `scripts/`: Operational scripts, automation workflows, build hooks, and utility tooling.
+- **File System Manifest & Functional Roles**:
+  - `.forgejo/workflows/validate.yml`: Automated CI/CD workflow (`Validate macOS Script`) managing pipeline stages, builds, tests, or releases.
+  - `.github/workflows/validate.yml`: Automated CI/CD workflow (`Validate macOS Script`) managing pipeline stages, builds, tests, or releases.
+  - `.gitignore`: Git exclusion specifications ignoring build artifacts, local secrets, and IDE temporary caches.
+  - `.gitlab-ci.yml`: GitLab CI/CD automated pipeline specification for test execution and mirror synchronization.
+  - `assests/images/Brave-origin-Profile-Dark.svg`: Scalable vector graphic resource for UI iconography and branding.
+  - `assests/images/Brave-origin-Profile-Light.svg`: Scalable vector graphic resource for UI iconography and branding.
+  - `assests/images/Download-File.svg`: Scalable vector graphic resource for UI iconography and branding.
+  - `LEGAL.md`: Legal, Interoperability & Compliance Notice.
+  - `LICENSE`: Open-source software license defining terms of use, distribution, and attribution.
+  - `README.md`: Repository documentation, architectural overview, usage instructions, and downstream integration guidelines.
+  - `scripts/profile.sh`: ==============================================================================.
+  - `Version.md`: Permanent, immutable project ledger tracking historical changelogs, architecture evolution, and component manifests.
+- **Status**: 100% (Completed & Verified across repository)
+
+## [2026-10-22 23:15:00 IST] - Fix JXA Execution Syntax, Heredoc Interpolation, ANSI Escapes & Channel Filtering
+- **Action**: Resolved profile patching failures on macOS systems during remote execution (`bash <(curl ...)`).
+- **Files Modified**:
+  - `scripts/profile.sh`
+  - `Version.md`
+- **Detailed Bug Fixes & Refinements**:
+  - `scripts/profile.sh`:
+    - **JXA Execution Syntax & Heredoc Quoting**: Quoted heredoc delimiter (`<<'JXA_EOF'`) to prevent bash from prematurely executing `$(path)` and `$(updatedJson)` as shell command substitutions, which previously produced `command not found` errors and corrupted JavaScript payloads.
+    - **osascript Stdin Argument Forwarding**: Added `-` parameter before `"$STATE_FILE"` in `osascript -l JavaScript - "$STATE_FILE"`, resolving the fatal `No such file or directory` error where `osascript` mistakenly interpreted the target JSON path as a script file rather than reading from standard input.
+    - **ANSI Terminal Escape Sequences**: Formatted terminal color variables using `$(printf '\033[...m')` so variables contain genuine ASCII escape control bytes (`\x1b`), eliminating literal `\033[1m` printouts through `printf %s`.
+    - **Channel Installation Filter**: In `run_pipeline`, added verification `CHANNEL_EXISTS` when targeting `All` channels, skipping uninstalled channels (`Beta`, `Nightly`) when only `Brave Origin` Release is present instead of causing false patch attempts.
+    - **State Preserving SKUs & Atomic Error Logging**: Safeguarded existing SKUs in `data.skus.state` without overwriting other records, and extracted `writeErr.localizedDescription` for clear debugging if atomic writes fail.
+    - **Engine 3 Fallback**: Added native `plutil` fallback engine to initialize valid profile state structure if neither JXA nor Python 3 is accessible.
+- **Status**: 100% (Completed & Verified)
