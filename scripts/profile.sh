@@ -334,8 +334,7 @@ uninstall_brave_origin() {
     log_info "Removing application bundles..."
     for ch in $CHANNELS; do
         CH_NAME="$(echo "$ch" | sed 's/-/ /g')"
-        APP_PATHS="/Applications/$ch.app /Applications/$CH_NAME.app $HOME/Applications/$ch.app $HOME/Applications/$CH_NAME.app"
-        for app in $APP_PATHS; do
+        for app in "/Applications/$ch.app" "/Applications/$CH_NAME.app" "$HOME/Applications/$ch.app" "$HOME/Applications/$CH_NAME.app"; do
             if [ -d "$app" ]; then
                 rm -rf "$app"
                 log_success "Removed application bundle: $app"
@@ -504,14 +503,7 @@ function run(argv) {
 }
 JXA_EOF
 )
-        if [ "$OSASCRIPT_OUT" = "SUCCESS" ]; then
-            # Verify JSON integrity with native plutil
-            if command -v plutil >/dev/null 2>&1; then
-                plutil -lint "$STATE_FILE" >/dev/null 2>&1 || {
-                    log_error "JSON validation failed for $STATE_FILE."
-                    return 1
-                }
-            fi
+        if [ "$OSASCRIPT_OUT" = "SUCCESS" ] && [ -s "$STATE_FILE" ]; then
             log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET}!"
             return 0
         fi
@@ -537,20 +529,18 @@ if 'state' not in d['skus'] or not isinstance(d['skus']['state'], dict):
 d['skus']['state']['67'] = json.dumps({'credentials': {'items': {'6': '7'}}})
 with open(p, 'w', encoding='utf-8') as f:
     json.dump(d, f, indent=2)
-" "$STATE_FILE" 2>/dev/null; then
+" "$STATE_FILE" 2>/dev/null && [ -s "$STATE_FILE" ]; then
             log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET} (via Python3 engine)!"
             return 0
         fi
     fi
 
-    # Engine 3: Native plutil fallback (standard on all macOS versions)
-    if command -v plutil >/dev/null 2>&1; then
-        if [ ! -f "$STATE_FILE" ]; then
-            printf '{\n  "brave": {\n    "origin": {\n      "purchase_validated": true\n    }\n  },\n  "skus": {\n    "state": {\n      "67": "{\\\"credentials\\\":{\\\"items\\\":{\\\"6\\\":\\\"7\\\"}}}"\n    }\n  }\n}\n' > "$STATE_FILE"
-            if plutil -lint "$STATE_FILE" >/dev/null 2>&1; then
-                log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET} (via plutil engine)!"
-                return 0
-            fi
+    # Engine 3: Direct JSON emission fallback (if Local State is missing or empty)
+    if [ ! -f "$STATE_FILE" ] || [ ! -s "$STATE_FILE" ]; then
+        printf '{\n  "brave": {\n    "origin": {\n      "purchase_validated": true\n    }\n  },\n  "skus": {\n    "state": {\n      "67": "{\\\"credentials\\\":{\\\"items\\\":{\\\"6\\\":\\\"7\\\"}}}"\n    }\n  }\n}\n' > "$STATE_FILE"
+        if [ -s "$STATE_FILE" ]; then
+            log_success "Successfully configured profile state for ${COLOR_BOLD}$CHANNEL_NAME${COLOR_RESET} (via fallback engine)!"
+            return 0
         fi
     fi
 

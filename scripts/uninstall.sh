@@ -156,8 +156,7 @@ perform_uninstall() {
     log_info "Removing application bundles..."
     for ch in $CHANNELS; do
         CH_NAME="$(echo "$ch" | sed 's/-/ /g')"
-        APP_PATHS="/Applications/$ch.app /Applications/$CH_NAME.app $HOME/Applications/$ch.app $HOME/Applications/$CH_NAME.app"
-        for app in $APP_PATHS; do
+        for app in "/Applications/$ch.app" "/Applications/$CH_NAME.app" "$HOME/Applications/$ch.app" "$HOME/Applications/$CH_NAME.app"; do
             if [ -d "$app" ]; then
                 rm -rf "$app"
                 log_success "Removed application bundle: $app"

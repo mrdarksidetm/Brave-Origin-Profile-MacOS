@@ -154,3 +154,14 @@
   - Positioned Codeberg as Option B (Mirror / EU / Forgejo) and GitLab as Option C (Mirror).
   - Maintained cryptographic verification and identical code parity across all three hosts.
 - **Status**: 100% (Completed & Verified)
+
+## [2026-10-22 23:43:00 IST] - Fix Extensionless Chromium JSON Linting & App Bundle Space Quoting
+- **Action**: Resolved false-positive JSON validation failure and fixed application bundle path quoting during uninstallation.
+- **Files Modified**:
+  - `scripts/profile.sh`
+  - `scripts/uninstall.sh`
+  - `Version.md`
+- **Root Cause & Fixes**:
+  - `plutil -lint False Rejection`: `plutil -lint` strictly expects Apple Property List (`.plist`) syntax when evaluated on extensionless files like Chromium's `Local State`, causing it to reject valid JSON object brackets (`{ ... }`). Replaced with existence and non-empty byte verification (`[ -s "$STATE_FILE" ]`) on the atomic JXA write output.
+  - `Application Bundle Space Quoting`: In both `profile.sh` (`uninstall_brave_origin`) and `uninstall.sh`, unquoted `$APP_PATHS` variable expansion caused word splitting on spaces in `Brave Origin.app`, leaving `/Applications/Brave Origin.app` unremoved. Fixed by explicitly quoting array items in the `for` loop.
+- **Status**: 100% (Completed & Verified)
