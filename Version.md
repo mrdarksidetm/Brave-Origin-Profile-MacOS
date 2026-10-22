@@ -143,3 +143,14 @@
   - `README.md`: Added dedicated "Clean Slate & Complete Removal" quick run one-liners for Codeberg and GitLab mirrors, documented `--uninstall` flag in CLI table and added real-world examples.
   - **CI Pipelines**: Updated GitHub Actions, Forgejo Actions, and GitLab CI workflows to validate shell syntax for both `profile.sh` and `uninstall.sh`.
 - **Status**: 100% (Completed & Verified)
+
+## [2026-10-22 23:28:00 IST] - Multi-Host Alignment: GitHub Main with Codeberg and GitLab Mirrors
+- **Action**: Restructured documentation and one-liners across README.md to establish GitHub as the primary main host with Codeberg and GitLab as active mirrors.
+- **Files Modified**:
+  - `README.md`
+  - `Version.md`
+- **Detailed Updates**:
+  - Configured GitHub as Option A (Main / Official) for both Quick Run and Clean Slate Uninstallation one-liners.
+  - Positioned Codeberg as Option B (Mirror / EU / Forgejo) and GitLab as Option C (Mirror).
+  - Maintained cryptographic verification and identical code parity across all three hosts.
+- **Status**: 100% (Completed & Verified)

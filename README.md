@@ -50,19 +50,24 @@ This script is an open-source **local configuration & profile state manager for 
 
 ## ⚡ Quick Run (One-Liners)
 
-Open any Terminal on macOS (Apple Silicon M1/M2/M3/M4 or Intel) and execute via your preferred mirror:
+Open any Terminal on macOS (Apple Silicon M1/M2/M3/M4 or Intel) and execute via your preferred host:
 
-### 🏔️ Option A: Codeberg (Primary / EU / Forgejo)
+### 🐙 Option A: GitHub (Main / Official)
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/junksidetm/Brave-Origin-Profile-MacOS/main/scripts/profile.sh)
+```
+
+### 🏔️ Option B: Codeberg (Mirror / EU / Forgejo)
 ```bash
 bash <(curl -fsSL https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS/raw/branch/main/scripts/profile.sh)
 ```
 
-### 🦊 Option B: GitLab (Mirror)
+### 🦊 Option C: GitLab (Mirror)
 ```bash
 bash <(curl -fsSL https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS/-/raw/main/scripts/profile.sh)
 ```
 
-*Auto-detects installed channels (Release, Beta, Nightly), backs up your config to `.bak`, closes locked browser processes cleanly, and applies the configuration patch. Both mirrors provide identical, signed code.*
+*Auto-detects installed channels (Release, Beta, Nightly), backs up your config to `.bak`, closes locked browser processes cleanly, and applies the configuration patch. All hosts provide identical, signed code.*
 
 ---
 
@@ -70,12 +75,17 @@ bash <(curl -fsSL https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS/-/r
 
 Want to completely remove Brave Origin, all user profiles, configurations, caches, and leftover files as if it was never installed? Run the clean slate uninstaller:
 
-### 🏔️ Option A: Codeberg (Primary / EU / Forgejo)
+### 🐙 Option A: GitHub (Main / Official)
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/junksidetm/Brave-Origin-Profile-MacOS/main/scripts/uninstall.sh)
+```
+
+### 🏔️ Option B: Codeberg (Mirror / EU / Forgejo)
 ```bash
 bash <(curl -fsSL https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS/raw/branch/main/scripts/uninstall.sh)
 ```
 
-### 🦊 Option B: GitLab (Mirror)
+### 🦊 Option C: GitLab (Mirror)
 ```bash
 bash <(curl -fsSL https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS/-/raw/main/scripts/uninstall.sh)
 ```
