@@ -125,3 +125,21 @@
     - **State Preserving SKUs & Atomic Error Logging**: Safeguarded existing SKUs in `data.skus.state` without overwriting other records, and extracted `writeErr.localizedDescription` for clear debugging if atomic writes fail.
     - **Engine 3 Fallback**: Added native `plutil` fallback engine to initialize valid profile state structure if neither JXA nor Python 3 is accessible.
 - **Status**: 100% (Completed & Verified)
+
+## [2026-10-22 23:25:00 IST] - Clean Slate Uninstaller & Complete Removal Suite
+- **Action**: Implemented one-command uninstaller and clean slate utility removing all Brave Origin applications, user profiles, caches, and preferences across macOS.
+- **Files Added**:
+  - `scripts/uninstall.sh`
+- **Files Modified**:
+  - `scripts/profile.sh`
+  - `README.md`
+  - `.github/workflows/validate.yml`
+  - `.forgejo/workflows/validate.yml`
+  - `.gitlab-ci.yml`
+  - `Version.md`
+- **Detailed Features & Enhancements**:
+  - `scripts/uninstall.sh`: Standalone, zero-dependency uninstaller that cleanly terminates running Brave Origin processes, purges all application bundles from `/Applications` and `~/Applications`, deletes User Data directories (`~/Library/Application Support/BraveSoftware/Brave-Origin*`), clears bundle caches, deletes preference plists, and cleans temporary files.
+  - `scripts/profile.sh`: Added `-u, --uninstall, --clean` switch executing the complete clean slate uninstallation logic directly.
+  - `README.md`: Added dedicated "Clean Slate & Complete Removal" quick run one-liners for Codeberg and GitLab mirrors, documented `--uninstall` flag in CLI table and added real-world examples.
+  - **CI Pipelines**: Updated GitHub Actions, Forgejo Actions, and GitLab CI workflows to validate shell syntax for both `profile.sh` and `uninstall.sh`.
+- **Status**: 100% (Completed & Verified)

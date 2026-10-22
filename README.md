@@ -19,6 +19,7 @@
 
 <p>
   <a href="#-quick-run-one-liners">Quick Run</a> •
+  <a href="#-clean-slate--complete-removal-one-liners">Clean Slate</a> •
   <a href="#-cli-parameters--flags">CLI Options</a> •
   <a href="#-how-it-works-native-macos-architecture">Native Architecture</a> •
   <a href="#-dual-mirror-git-hosts-codeberg--gitlab">Mirrors</a> •
@@ -65,12 +66,30 @@ bash <(curl -fsSL https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS/-/r
 
 ---
 
+## 🧹 Clean Slate & Complete Removal (One-Liners)
+
+Want to completely remove Brave Origin, all user profiles, configurations, caches, and leftover files as if it was never installed? Run the clean slate uninstaller:
+
+### 🏔️ Option A: Codeberg (Primary / EU / Forgejo)
+```bash
+bash <(curl -fsSL https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS/raw/branch/main/scripts/uninstall.sh)
+```
+
+### 🦊 Option B: GitLab (Mirror)
+```bash
+bash <(curl -fsSL https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS/-/raw/main/scripts/uninstall.sh)
+```
+
+*Closes active Brave Origin instances, removes all `.app` bundles from `/Applications` and `~/Applications`, purges User Data directories (`~/Library/Application Support/BraveSoftware/Brave-Origin*`), deletes application caches, flushes preference plists (`defaults delete`), and cleans temporary disk images.*
+
+---
+
 ## 🛠️ CLI Parameters & Flags
 
 Want more control than blind one-click execution? Run `profile.sh` with dedicated switches:
 
 ```bash
-./scripts/profile.sh [-c <Release|Beta|Nightly|All>] [-f] [-i] [-p <path>] [-r] [--no-backup]
+./scripts/profile.sh [-c <Release|Beta|Nightly|All>] [-f] [-i] [-p <path>] [-r] [-u] [--no-backup]
 ```
 
 ### Parameter Specification & Script Flags
@@ -81,6 +100,7 @@ Want more control than blind one-click execution? Run `profile.sh` with dedicate
 -i, --install               # Download, mount DMG via hdiutil, and install if missing (Default: 0)
 -f, --force                 # Terminate running Brave instances automatically without prompt (Default: 0)
 -r, --restore               # Rollback to original Local State from .bak backup (Default: 0)
+-u, --uninstall             # Completely remove Brave Origin applications, user data, and caches (Default: 0)
 --no-backup                 # Skip writing .bak backup files (Default: 0)
 -h, --help                  # Display help manual and exit
 ```
@@ -92,6 +112,7 @@ Want more control than blind one-click execution? Run `profile.sh` with dedicate
 | **`-i, --install`** | None | `Disabled` | No Brave Origin found? Pulls official Apple Silicon or Intel `.dmg` from Brave's CDN, mounts via `hdiutil`, deploys to `/Applications` via `ditto`, and clears Gatekeeper quarantine. |
 | **`-p, --path`** | `<path>` | `None` | Custom User Data directory path or direct path to a custom `Local State` file. |
 | **`-r, --restore`** | None | `Disabled` | Instant rollback. Restores original `Local State` from `.bak` backup files if you ever want to revert. |
+| **`-u, --uninstall`** | None | `Disabled` | Complete clean slate removal. Purges `.app` bundles, user profiles, caches, preferences, and temporary installer files. |
 | **`--no-backup`** | None | `Disabled` | Skips writing `.bak` files before applying modifications. |
 
 ---
@@ -113,6 +134,12 @@ Want more control than blind one-click execution? Run `profile.sh` with dedicate
 
 # Target specific Beta channel
 ./scripts/profile.sh -c Beta
+
+# Clean Slate: Completely uninstall Brave Origin and delete all user profiles/caches
+./scripts/profile.sh -u
+
+# Force clean slate without confirmation prompt
+./scripts/profile.sh -u -f
 ```
 
 ---

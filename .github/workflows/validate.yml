@@ -18,7 +18,9 @@ jobs:
 
       - name: Validate macOS Shell Script Syntax
         run: |
-          echo "Checking syntax for ./scripts/profile.sh..."
+          echo "Checking syntax for ./scripts/profile.sh and ./scripts/uninstall.sh..."
           bash -n ./scripts/profile.sh
           sh -n ./scripts/profile.sh
+          bash -n ./scripts/uninstall.sh
+          sh -n ./scripts/uninstall.sh
           echo "Shell syntax validation passed!"
