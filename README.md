@@ -9,7 +9,7 @@
 **Because a $60 paywall for a stripped-down browser on macOS that is literally free on Linux is absurd.**
 
 <p>
-  <a href="https://github.com/junksidetm/Brave-Origin-Profile-MacOS"><img src="https://img.shields.io/badge/GitHub-Main-181717?logo=github&logoColor=white" alt="GitHub Main" /></a>
+  <a href="https://github.com/mrdarksidetm/Brave-Origin-Profile-MacOS"><img src="https://img.shields.io/badge/GitHub-Main-181717?logo=github&logoColor=white" alt="GitHub Main" /></a>
   <a href="https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS"><img src="https://img.shields.io/badge/Codeberg-Mirror-2185d0?logo=codeberg&logoColor=white" alt="Codeberg" /></a>
   <a href="https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS"><img src="https://img.shields.io/badge/GitLab-Mirror-fc6d26?logo=gitlab&logoColor=white" alt="GitLab" /></a>
   <img src="https://img.shields.io/badge/macOS-10.15%20to%2015%2B%20%7C%20Apple%20Silicon%20%26%20Intel-black?logo=apple&logoColor=white" alt="macOS" />
@@ -54,7 +54,7 @@ Open any Terminal on macOS (Apple Silicon M1/M2/M3/M4 or Intel) and execute via 
 
 ### 🐙 Option A: GitHub (Main / Official)
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/junksidetm/Brave-Origin-Profile-MacOS/main/scripts/profile.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/mrdarksidetm/Brave-Origin-Profile-MacOS/main/scripts/profile.sh)
 ```
 
 ### 🏔️ Option B: Codeberg (Mirror / EU / Forgejo)
@@ -77,7 +77,7 @@ Want to completely remove Brave Origin, all user profiles, configurations, cache
 
 ### 🐙 Option A: GitHub (Main / Official)
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/junksidetm/Brave-Origin-Profile-MacOS/main/scripts/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/mrdarksidetm/Brave-Origin-Profile-MacOS/main/scripts/uninstall.sh)
 ```
 
 ### 🏔️ Option B: Codeberg (Mirror / EU / Forgejo)
@@ -190,13 +190,13 @@ This project is hosted symmetrically across independent git forges:
 
 | Provider | Mirror URL | Type |
 | :--- | :--- | :--- |
-| **GitHub** | [github.com/junksidetm/Brave-Origin-Profile-MacOS](https://github.com/junksidetm/Brave-Origin-Profile-MacOS) | Main Repository |
+| **GitHub** | [github.com/mrdarksidetm/Brave-Origin-Profile-MacOS](https://github.com/mrdarksidetm/Brave-Origin-Profile-MacOS) | Main Repository |
 | **Codeberg** | [codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS](https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS) | Mirror (Forgejo) |
 | **GitLab** | [gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS](https://gitlab.com/mrdarksidetm/Brave-Origin-Profile-MacOS) | Mirror (GitLab) |
 
 ```bash
 # Clone from GitHub:
-git clone https://github.com/junksidetm/Brave-Origin-Profile-MacOS.git
+git clone https://github.com/mrdarksidetm/Brave-Origin-Profile-MacOS.git
 
 # Clone from Codeberg:
 git clone https://codeberg.org/mrdarksidetm/Brave-Origin-Profile-MacOS.git
@@ -214,8 +214,8 @@ Released under the [MIT License](LICENSE).
 ---
 
 <div align="center">
-<a href="https://github.com/junksidetm/junksidetm.github.io">
-  <img src="https://raw.githubusercontent.com/junksidetm/assests/981a029b9f59b8ed581bbee9be318c86da52dcca/Images/Codium/Codium%20Banner/SVG/Codium%20-%20Banner%20Black.svg" width="360"></a>
+<a href="https://github.com/mrdarksidetm/mrdarksidetm.github.io">
+  <img src="https://raw.githubusercontent.com/mrdarksidetm/assests/981a029b9f59b8ed581bbee9be318c86da52dcca/Images/Codium/Codium%20Banner/SVG/Codium%20-%20Banner%20Black.svg" width="360"></a>
 <br><br>
 <sub>
 <p>This repository is a part of `"Codeium"`. A part of Darkside Studio.
